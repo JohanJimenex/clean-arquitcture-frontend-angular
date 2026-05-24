@@ -1,0 +1,34 @@
+<form class="product-form" [formGroup]="form" (ngSubmit)="submit()">
+  <label>
+    <span>Nombre</span>
+    <input type="text" formControlName="name">
+  </label>
+
+  <label>
+    <span>Descripción</span>
+    <textarea rows="4" formControlName="description"></textarea>
+  </label>
+
+  <div class="grid">
+    <label>
+      <span>Precio</span>
+      <input type="number" formControlName="price">
+    </label>
+
+    <label>
+      <span>Categoría</span>
+      <select formControlName="category">
+        <option value="Furniture">Furniture</option>
+        <option value="Lighting">Lighting</option>
+        <option value="Storage">Storage</option>
+      </select>
+    </label>
+  </div>
+
+  <label class="checkbox">
+    <input type="checkbox" formControlName="featured">
+    <span>Marcar como destacado</span>
+  </label>
+
+  <button type="submit">Guardar producto</button>
+</form>

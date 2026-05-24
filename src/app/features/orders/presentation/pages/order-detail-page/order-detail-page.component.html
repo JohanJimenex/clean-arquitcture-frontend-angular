@@ -1,0 +1,36 @@
+<section class="panel detail-page">
+  <p class="eyebrow">Orders / Detail</p>
+  <h3>Detalle del pedido</h3>
+  <p class="summary">Desde aquí se dispara el caso de uso de cancelación. La validez de la acción sigue estando dentro del dominio.</p>
+
+  @if (facade.loading()) {
+    <app-loading-spinner></app-loading-spinner>
+  } @else if (!facade.selectedOrder()) {
+    <app-empty-state
+      eyebrow="Orders"
+      title="Pedido no encontrado"
+      description="El id no existe en el datasource activo.">
+    </app-empty-state>
+  } @else {
+    <div class="stack">
+      <app-order-summary [order]="facade.selectedOrder()!" ></app-order-summary>
+
+      <button
+        type="button"
+        class="cancel-button"
+        [disabled]="!facade.selectedOrder()?.status?.canBeCancelled()"
+        (click)="requestCancel()">
+        Cancelar pedido
+      </button>
+    </div>
+  }
+</section>
+
+<app-confirm-dialog
+  [open]="dialogOpen()"
+  title="Cancelar pedido"
+  description="Esta acción ejecuta una regla del dominio para decidir si el estado permite la cancelación."
+  actionLabel="Sí, cancelar"
+  (cancel)="closeDialog()"
+  (confirm)="confirmCancel()">
+</app-confirm-dialog>

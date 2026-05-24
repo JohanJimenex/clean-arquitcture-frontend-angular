@@ -1,0 +1,45 @@
+<section class="page-grid">
+  <section class="panel intro-panel">
+    <p class="eyebrow">Products / Presentation</p>
+    <h3>Página de listado</h3>
+    <p>
+      Esta pantalla consume un facade. El facade llama a application. Application ejecuta use cases. Los use cases
+      dependen del contrato del repository del dominio.
+    </p>
+  </section>
+
+  <section class="panel">
+    <app-product-filters (apply)="facade.loadProducts($event)"></app-product-filters>
+  </section>
+
+  <section class="panel form-panel">
+    <div>
+      <p class="eyebrow">Create product</p>
+      <h3>Formulario de alta</h3>
+    </div>
+    <app-product-form (save)="facade.createProduct($event)"></app-product-form>
+  </section>
+
+  <section class="panel list-panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Products / Domain data</p>
+        <h3>Catálogo</h3>
+      </div>
+      <span>{{ facade.products().length }} items</span>
+    </div>
+
+    @if (facade.loading()) {
+    <app-loading-spinner></app-loading-spinner>
+    } @else if (facade.products().length === 0) {
+    <app-empty-state eyebrow="Products" title="No hay productos" description="Crea uno nuevo o prueba otros filtros.">
+    </app-empty-state>
+    } @else {
+    <div class="cards-grid">
+      @for (product of facade.products(); track product.id.toString()) {
+      <app-product-card [product]="product" (open)="openDetail($event)"></app-product-card>
+      }
+    </div>
+    }
+  </section>
+</section>

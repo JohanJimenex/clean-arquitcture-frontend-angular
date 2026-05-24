@@ -1,0 +1,23 @@
+<section class="summary-card">
+  <div class="header">
+    <div>
+      <p class="eyebrow">Order summary</p>
+      <h3>{{ order().customerName }}</h3>
+    </div>
+    <app-order-status-badge [status]="order().status.toString()"></app-order-status-badge>
+  </div>
+
+  <ul>
+    @for (item of order().items; track item.productName) {
+      <li>
+        <span>{{ item.productName }} x{{ item.quantity }}</span>
+        <strong>{{ item.total() }}</strong>
+      </li>
+    }
+  </ul>
+
+  <footer>
+    <span>Total</span>
+    <strong>{{ order().total().format() }}</strong>
+  </footer>
+</section>

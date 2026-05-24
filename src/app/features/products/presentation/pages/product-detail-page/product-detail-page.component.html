@@ -1,0 +1,17 @@
+<section class="detail-page panel">
+  <p class="eyebrow">Products / Detail</p>
+  <h3>Editar producto</h3>
+  <p class="summary">La página reutiliza el formulario. Solo cambia el orquestador y el caso de uso que se ejecuta.</p>
+
+  @if (facade.loading()) {
+    <app-loading-spinner></app-loading-spinner>
+  } @else if (!facade.selectedProduct()) {
+    <app-empty-state
+      eyebrow="Products"
+      title="Producto no encontrado"
+      description="El id no existe en el datasource actual.">
+    </app-empty-state>
+  } @else {
+    <app-product-form [product]="facade.selectedProduct()" (save)="save($event)"></app-product-form>
+  }
+</section>

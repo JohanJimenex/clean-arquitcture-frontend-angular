@@ -1,0 +1,37 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div>
+      <p class="eyebrow">Angular + Clean Architecture</p>
+      <h1>Ejemplo didáctico con Products y Orders</h1>
+      <p class="lead">
+        La UI vive arriba, las reglas de negocio al centro y la infraestructura queda abajo. Cambias la fuente de datos sin tocar el dominio.
+      </p>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/products" routerLinkActive="is-active">Products</a>
+      <a routerLink="/orders" routerLinkActive="is-active">Orders</a>
+    </nav>
+
+    <section class="layers-card">
+      <p class="section-title">Capas</p>
+      <ul>
+        @for (layer of architectureLayers; track layer) {
+          <li>{{ layer }}</li>
+        }
+      </ul>
+    </section>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Propósito</p>
+        <h2>Entender cómo se aplica Clean Architecture en Angular</h2>
+      </div>
+      <div class="badge">Standalone + SCSS + Rutas</div>
+    </header>
+
+    <router-outlet></router-outlet>
+  </main>
+</div>

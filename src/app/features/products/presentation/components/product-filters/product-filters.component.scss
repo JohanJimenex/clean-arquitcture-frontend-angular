@@ -1,0 +1,32 @@
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 12px;
+}
+
+input,
+select,
+button {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  font: inherit;
+}
+
+input,
+select {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+button {
+  background: rgba(23, 49, 62, 0.92);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

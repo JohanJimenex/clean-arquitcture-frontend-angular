@@ -1,0 +1,36 @@
+<section class="page-grid">
+  <section class="panel intro-panel">
+    <p class="eyebrow">Orders / Presentation</p>
+    <h3>Página de pedidos</h3>
+    <p>
+      El comportamiento de cancelar no se decide en la vista. La vista solo dispara una intención; la regla vive en domain mediante OrderCanBeCancelledRule.
+    </p>
+    <button type="button" class="create-button" (click)="createDemoOrder()">Crear pedido demo</button>
+  </section>
+
+  <section class="panel list-panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Orders / Domain data</p>
+        <h3>Pedidos recientes</h3>
+      </div>
+      <span>{{ facade.orders().length }} pedidos</span>
+    </div>
+
+    @if (facade.loading()) {
+      <app-loading-spinner></app-loading-spinner>
+    } @else if (facade.orders().length === 0) {
+      <app-empty-state
+        eyebrow="Orders"
+        title="No hay pedidos"
+        description="Cuando un datasource devuelva datos aparecerán aquí.">
+      </app-empty-state>
+    } @else {
+      <div class="cards-grid">
+        @for (order of facade.orders(); track order.id.toString()) {
+          <app-order-card [order]="order" (open)="openDetail($event)"></app-order-card>
+        }
+      </div>
+    }
+  </section>
+</section>

@@ -1,0 +1,38 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "pnpm-build",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"exec",
+				"ng",
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "nvm-node22-build",
+			"type": "shell",
+			"command": "source ~/.nvm/nvm.sh && nvm install 22 && nvm alias default 22 && nvm use 22 && pnpm exec ng build",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "reinstall-and-build-node22",
+			"type": "shell",
+			"command": "source ~/.nvm/nvm.sh && nvm use 22 && pnpm install && pnpm exec ng build",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "final-build-node22",
+			"type": "shell",
+			"command": "source ~/.nvm/nvm.sh && nvm use 22 && pnpm exec ng build",
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

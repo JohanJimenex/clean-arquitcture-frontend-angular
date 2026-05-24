@@ -1,0 +1,13 @@
+<article class="order-card">
+  <div class="top">
+    <div>
+      <p class="label">{{ order().customerName }}</p>
+      <small>{{ order().items.length }} items</small>
+    </div>
+    <app-order-status-badge [status]="order().status.toString()"></app-order-status-badge>
+  </div>
+
+  <strong>{{ order().total().format() }}</strong>
+
+  <button type="button" (click)="open.emit(order().id.toString())">Ver detalle</button>
+</article>

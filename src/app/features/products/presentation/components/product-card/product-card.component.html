@@ -1,0 +1,16 @@
+<article class="product-card">
+  <div class="card-top">
+    <span class="category">{{ product().category }}</span>
+    @if (product().featured) {
+      <span class="featured">Featured</span>
+    }
+  </div>
+
+  <h3>{{ product().name }}</h3>
+  <p>{{ product().description }}</p>
+
+  <div class="card-bottom">
+    <strong>{{ product().price.format() }}</strong>
+    <button type="button" (click)="open.emit(product().id.toString())">Ver detalle</button>
+  </div>
+</article>

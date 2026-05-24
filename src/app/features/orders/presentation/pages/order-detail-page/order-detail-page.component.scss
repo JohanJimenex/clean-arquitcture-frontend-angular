@@ -1,0 +1,46 @@
+.panel {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+}
+
+.summary {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.stack {
+  display: grid;
+  gap: 18px;
+}
+
+.cancel-button {
+  justify-self: start;
+  border: 0;
+  border-radius: 999px;
+  background: #8d3131;
+  color: white;
+  padding: 12px 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cancel-button[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
